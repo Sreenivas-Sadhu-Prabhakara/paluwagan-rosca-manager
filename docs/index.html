@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Paluwagan (ROSCA) manager app — payout order, who paid, GCash reminders and a shared ledger · Open MSME</title>
+<meta name="description" content="Free offline app for Philippine paluwagan circles: set the hulog and the payout order, tick off who has paid each cycle, write GCash collect reminders, and keep a hash-chained ledger every member can check. Money in whole centavos. Everything stays on the phone.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Paluwagan (ROSCA) manager — a savings circle ledger that balances">
+<meta property="og:description" content="The hulog, the payout order, who paid each cycle, the GCash reminders, and an append-only ledger every member can hold a copy of and check later. No account, no server.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">paluwagan manager</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Finance &amp; savings &middot; Philippines</div>
+      <h1>Paluwagan manager: the payout order, who paid, and a ledger the whole circle can check</h1>
+      <p class="lede">A paluwagan runs on a notebook and on trust. This app keeps the notebook part honest &mdash; the hulog, the turns, who is short this cycle, the GCash reminders &mdash; and writes every change into an <strong>append-only, hash-chained ledger</strong> that each member can hold a copy of and check later. Every amount is a whole number of centavos, so the contributions and the payouts balance to the last centavo.</p>
+      <div class="who">
+        <span class="pill">Co-worker and barkada savings circles, sari-sari networks</span>
+        <span class="pill reg">On-device only</span>
+        <span class="pill reg">No account</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>One person in every paluwagan holds the money, and that person gets blamed when the notebook and somebody&rsquo;s memory disagree. The app is for them.</p>
+        <p>You start a circle with the <strong>hulog</strong> (what each member puts in each cycle), how often it collects, the date of the first collection, and the members <strong>in payout order</strong> &mdash; or you tap <em>Draw lots (bunutan)</em> and let the app shuffle them. From there every cycle has one screen: who has paid, who is short and by how much, and how much of the pot is in hand.</p>
+        <p>The pot is always members &times; hulog, and it always goes to whoever holds that turn. If you release it before everything has come in, the app records the part <strong>you advanced out of your own pocket (abono)</strong> on the payout line, so the advance is never lost in the arithmetic and the ledger still balances.</p>
+        <p>Nothing is ever edited or deleted. A mistake is corrected by adding a <strong>void entry with a reason</strong>, and the voided line stays where it was. That is what makes the ledger worth sharing.</p>
+
+        <h2>The ledger, and why it is hash-chained</h2>
+        <p>Every entry carries the SHA-256 hash of its own content <em>and of the entry before it</em>. Change, remove or reorder anything earlier and every code after it stops matching. The app shows a short code &mdash; <code>1ABC-F72E</code> &mdash; next to each entry.</p>
+        <p>So when you share the statement in the group chat, each member gets more than a summary: they get the code at entry #7. Next month they can type that code back into their own copy of the app and ask whether entry #7 still carries it. If it does, the history they already saw has not been touched.</p>
+        <p>This is <strong>tamper-evident, not tamper-proof</strong>. Someone determined could rebuild a whole new chain &mdash; but its codes would not match the ones members already hold, which is exactly the point of handing them out.</p>
+
+        <h2>A worked example</h2>
+        <p>Three co-workers, <strong>&#8369;500 each, kinsenas</strong> (the 15th and the last day of the month). Three members means three cycles, so everyone receives once, and the pot each cycle is <strong>&#8369;1,500</strong>.</p>
+        <ol class="steps">
+          <li><strong>Entry #1</strong> starts the circle: &#8369;500 kinsenas, first collection Dec 15, payout order Ana, Boy, Cora.</li>
+          <li>Ana pays her &#8369;500 by GCash. <strong>Entry #2</strong>: <em>Ana paid &#8369;500 for cycle 1 by GCash.</em> The screen reads &#8369;500 of &#8369;1,500 collected.</li>
+          <li>Boy sends &#8369;200 only. The app takes it as a part payment and shows his balance as &#8369;300. Had he sent &#8369;700, the app would have refused it and named the &#8369;300 he actually owed &mdash; the extra belongs to another cycle.</li>
+          <li>Cora has not paid, so you tap the bell next to her name. The app writes her a Tagalog message naming the &#8369;500, the due date, your GCash number and who receives this round. You send it yourself.</li>
+          <li>It is Ana&rsquo;s turn and the 15th has arrived, so you release the pot. &#8369;700 is in; you top up the rest. <strong>Entry #3</strong>: <em>Pot of cycle 1, &#8369;1,500, released to Ana with &#8369;800 still uncollected (advanced by the organiser).</em></li>
+          <li>You share the ledger to the group chat. It carries the turns, where each member stands, all three entries with their codes, and the line <em>Ledger code at entry #3</em>. Boy and Cora still owe &#8369;800 between them, and the ledger says so in writing.</li>
+        </ol>
+        <p>Swap two turns and that is <strong>entry #4</strong> &mdash; but only if neither of those pots has been released yet. Rename a member and that is an entry too, with the old name on it.</p>
+
+        <h2>Reminders, and what the app will not do with them</h2>
+        <p>The app writes two kinds of message, in Tagalog or English. A <strong>collect reminder</strong> names the member, the cycle, what they still owe, the due date (and whether it has passed), where to send it, and who receives this round. A <strong>roll call</strong> for the group chat lists who has paid, who has not and by how much, what is collected against the pot, and the ledger code.</p>
+        <p>A member who owes nothing is never sent a reminder &mdash; the function returns nothing rather than an awkward message.</p>
+        <p>The app <strong>never sends anything</strong>, and it <strong>never talks to GCash</strong>. It hands you the text; you send it from your own Messenger, Viber or SMS, under your own name. Members pay in their own GCash app, and you then mark it paid. The reference number is typed in by hand and is not verified against anything.</p>
+
+        <h2>Money, in whole centavos</h2>
+        <p>Every amount in this app is an <code>int</code> of centavos. There is no floating-point peso anywhere in it, because a circle of twelve members over twelve cycles is a few hundred additions and a binary float loses the odd centavo in them. &#8369;500 is <code>50000</code>, the pot of three members is <code>150000</code>, and the sums are exact.</p>
+        <p>Typed amounts are read strictly: <code>500</code>, <code>1,000</code>, <code>1000.50</code>, <code>&#8369;1,000.50</code>, <code>PHP 500</code> all work; more than two decimals, zero, a negative, or anything that is not plainly a number is refused rather than guessed at.</p>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer. It runs on Android, on iOS and in a browser.</p>
+<pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/paluwagan-rosca-manager.git
+cd paluwagan-rosca-manager
+
+flutter pub get
+flutter run                 # a connected phone, an emulator, or Chrome
+
+flutter test                # every circle, ledger, money and date rule
+flutter analyze
+dart format --output=none --set-exit-if-changed .
+
+flutter build apk --release # Android
+flutter build web --release # a browser; the book stays in that browser</code></pre>
+        <p>All the rules live in <code>lib/domain/</code>, which is pure Dart and imports no Flutter &mdash; there is a test that fails if it ever does. The screens cannot disagree with the ledger, because who has paid and whose turn it is are not stored at all: they are worked out by replaying the entries.</p>
+
+        <h2>What it stores</h2>
+        <p>One document on the phone, holding your name, your GCash number if you entered one, and the circles with their ledgers. That is everything.</p>
+        <p>No account, no server, no sync, no analytics, and <strong>no network calls of any kind</strong>. Nothing about your members, their contributions or your number leaves the device unless you copy a message and send it yourself.</p>
+        <p>Because the book is on one phone, export it now and then: the ledger shares as plain text and exports as CSV, and both are readable without this app.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat">
+          <h3>The circle&rsquo;s rules, enforced</h3>
+          <p>The pot is members &times; hulog and goes to the member holding that turn. Paying twice, paying more than you owe, or paying out the same cycle again are refused with the reason named.</p>
+        </div>
+        <div class="feat">
+          <h3>Hash-chained ledger</h3>
+          <p>Each entry hashes its content plus the previous hash. A circle whose chain fails its check is still shown but accepts no new entries.</p>
+        </div>
+        <div class="feat">
+          <h3>Void, never delete</h3>
+          <p>There is no edit and no delete. A correction is a void entry carrying a reason, and both lines stay visible to everyone.</p>
+        </div>
+        <div class="feat">
+          <h3>Abono recorded</h3>
+          <p>Release a pot that is short and the amount you advanced is written onto the payout line and re-checked on every replay.</p>
+        </div>
+        <div class="feat">
+          <h3>Four schedules</h3>
+          <p>Weekly, every two weeks, monthly, and kinsenas &mdash; the 15th and the last day of the month, the usual Philippine paydays.</p>
+        </div>
+        <div class="feat">
+          <h3>Turns that can move</h3>
+          <p>Two members who agree can swap turns, as long as neither pot has been released. The swap is an entry, not a quiet edit.</p>
+        </div>
+        <div class="feat">
+          <h3>Tagalog and English</h3>
+          <p>Collect reminders and the group-chat roll call in either language, ready to copy or share. The app sends nothing itself.</p>
+        </div>
+        <div class="feat">
+          <h3>Check a code</h3>
+          <p>Type back the short code a member noted last month and the app says whether that entry still carries it.</p>
+        </div>
+        <div class="feat">
+          <h3>Share and export</h3>
+          <p>The whole circle as plain text for the group chat, or every entry as CSV with its hash for a spreadsheet.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>It is not a bank, and the money is not insured.</strong> A paluwagan is members&rsquo; money among members who know each other. Contributions are not deposits, nobody here is authorised to take deposits from the public under the <strong>General Banking Law of 2000 (Republic Act No. 8791)</strong>, and the money carries <strong>no PDIC deposit insurance</strong> (<strong>Republic Act No. 3591</strong>). If a member or the organiser defaults, no one reimburses the circle. The app charges and calculates <strong>no interest, no service charge and no late fee</strong>, so it is not lending under the <strong>Lending Company Regulation Act of 2007 (Republic Act No. 9474)</strong>; an early payout is recorded as an advance by the organiser, repayable at face value.</p>
+        <p><strong>Your members&rsquo; details are personal information.</strong> A list of names and what each one has paid is personal information under the <strong>Data Privacy Act of 2012 (Republic Act No. 10173)</strong>, and the organiser holding it is a personal information controller. The app asks for the least it needs &mdash; a name per member, and your own mobile number only if you want it in the reminders &mdash; keeps all of it on your phone, and makes no network calls. What leaves the phone is only what you copy and send. Nicknames are enough; the app never asks for a member&rsquo;s own number, an address or an ID.</p>
+        <p><strong>It does not move money.</strong> There is no GCash integration, no bank connection and no payment confirmation. Members pay in their own app or in cash, you mark it paid, and the reference number is whatever you typed.</p>
+        <p><strong>It is one phone&rsquo;s book.</strong> No sync, no second copy, no automatic backup. Members can keep the shared statement as a record but cannot write to the book. If the phone is lost, wiped or reset, the book goes with it &mdash; the text statement and the CSV export are the only backup, and you have to remember to take them.</p>
+        <p><strong>It records the circle; it does not run it.</strong> No penalties, no credit scoring, no tax or BIR filing, and no enforcement when somebody stops paying. Thresholds, registration duties and reporting rules change, and this app hard-codes none of them &mdash; <strong>check the current rules</strong>. The statutes named above are the author&rsquo;s reading of them, not legal advice or a compliance opinion.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
